@@ -1,0 +1,32 @@
+= Spring AI with MCP and Neo4j demo application
+
+This application is a sample chat application using Spring AI, Ollama (Large Language Model), MCP, and Neo4j.
+
+The application takes a user question about the book data in the graph database (Neo4j) and the LLM (Ollama) translates it into a Cypher query that is executed in the database and the results returned to the user.
+
+== Running the application
+
+To run, execute the following steps:
+
+1. Have https://ollama.com/download[Ollama downloaded^] and running. Ollama provides LLMs for running locally.
+2. Pull an Ollama model. Best done using `ollama pull qwen3:30b` (or other model name).
+3. Run the application using `./mvnw spring-boot:run`
+4. Call the defined `/text2cypher` endpoint. Sample queries are provided below.
+
+[source,shell]
+----
+http ":8080/text2cypher?question=What entities are in the database?"
+
+http ":8080/text2cypher?question=What are the top 5 highest-rated books?"
+
+http ":8080/text2cypher?question=When was The Hobbit published?"
+----
+
+*Note:* The above commands are using the https://httpie.io/[
+HTTPie^] command line tool, but you can use `curl` similarly.
+
+== Resources
+
+* Dev guide: https://neo4j.com/developer/genai-ecosystem/model-context-protocol-mcp/[Neo4j MCP integrations^]
+* Documentation: https://docs.spring.io/spring-ai/reference/api/mcp/mcp-overview.html[Spring AI MCP^]
+* Documentation: https://docs.spring.io/spring-ai/reference/api/chat/ollama-chat.html[Spring AI (Ollama chat)^]
